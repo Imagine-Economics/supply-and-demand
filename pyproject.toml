@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supply-and-demand"
+version = "0.1.0"
+description = "An agent-based supply and demand market simulation for teaching economics"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Imagine Economics" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=2.2",
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+examples = [
+    "jupyterlab",
+    "matplotlib",
+]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "pandas-stubs~=2.2",
+]
+
+[tool.setuptools]
+packages = ["supply_and_demand"]
+
+[tool.setuptools.package-data]
+supply_and_demand = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["supply_and_demand"]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = [".venv"]
+# Code lines can be up to 100 characters long, and comments and docstrings
+# up to 80 (see max-doc-length below)
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors (PEP 8)
+    "W",   # pycodestyle warnings (PEP 8)
+    "F",   # pyflakes: unused imports and variables, undefined names
+    "I",   # isort: import order
+    "D",   # pydocstyle: docstring conventions (PEP 257)
+    "UP",  # pyupgrade: out-of-date syntax, such as class X(object)
+    "A",   # builtins: names that shadow Python built-ins, such as id
+    "B",   # bugbear: likely bugs and design problems
+]
+
+[tool.ruff.lint.pycodestyle]
+# Comments and docstrings are wrapped at 80 characters (rule W505)
+max-doc-length = 80
+
+[tool.ruff.lint.pydocstyle]
+# Docstrings use the Google style (Args:, Returns:, Attributes:)
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Test functions are described by their names, so they do not need docstrings
+"tests/**" = ["D"]

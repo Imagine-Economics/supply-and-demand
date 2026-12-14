@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "supply-and-demand"
+type: software
+abstract: >-
+  An agent-based supply and demand market simulation for teaching introductory
+  economics. Individual producers set their own prices, consumers search for the
+  best purchasing options, and trades occur over many rounds, so that
+  supply-and-demand outcomes emerge from the decisions of, and the interactions
+  among, individual agents.
+authors:
+  - name: "Imagine Economics"
+version: 0.1.0
+license: AGPL-3.0-only
+repository-code: "https://github.com/Imagine-Economics/supply-and-demand"
+url: "https://imagineeconomics.org/"
+keywords:
+  - economics education
+  - supply and demand
+  - agent-based model
+  - market simulation
