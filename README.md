@@ -1,5 +1,7 @@
 # supply-and-demand
 
+[![CI](https://github.com/Imagine-Economics/supply-and-demand/actions/workflows/ci.yml/badge.svg)](https://github.com/Imagine-Economics/supply-and-demand/actions/workflows/ci.yml)
+
 This repository contains the simulation engine behind the supply-and-demand
 modules on [Imagine Economics](https://imagineeconomics.org/). The engine
 simulates a market in which individual producers set prices, consumers search
