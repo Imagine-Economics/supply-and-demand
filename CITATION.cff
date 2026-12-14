@@ -11,6 +11,7 @@ abstract: >-
 authors:
   - name: "Imagine Economics"
 version: 0.1.0
+date-released: "2026-12-14"
 license: AGPL-3.0-only
 repository-code: "https://github.com/Imagine-Economics/supply-and-demand"
 url: "https://imagineeconomics.org/"
